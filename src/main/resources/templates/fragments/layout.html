@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecalho(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title th:text="|D'Grill - ${titulo}|">D'Grill</title>
+    <link rel="stylesheet" th:href="@{/css/dgrill.css(v=5)}">
+</head>
+<body>
+<aside class="sidebar" th:fragment="menu(ativo)">
+    <div class="marca">
+        <h1>D'Grill</h1>
+        <p>Marmitas, Hambúrguer e Espetos</p>
+    </div>
+    <nav aria-label="Navegação principal">
+        <a th:href="@{/estoque}" th:classappend="${ativo == 'estoque'} ? 'ativo'">Estoque</a>
+        <a th:href="@{/pedidos}" th:classappend="${ativo == 'pedidos'} ? 'ativo'">Registro de pedidos</a>
+        <a th:href="@{/vendas/resumo}" th:classappend="${ativo == 'vendas'} ? 'ativo'">Resumo de vendas</a>
+    </nav>
+</aside>
+</body>
+</html>

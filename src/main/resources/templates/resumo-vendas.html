@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabecalho('Resumo de vendas')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: menu('vendas')}"></aside>
+<main class="conteudo">
+    <header class="pagina-cabecalho">
+        <div>
+            <h1>Resumo de vendas</h1>
+            <p th:text="|Movimentações do dia ${resumo.data()}|">Movimentações do dia</p>
+        </div>
+        <div class="acoes">
+            <a class="botao botao-contorno" th:href="@{/vendas/resumo/exportar/pdf}">
+                Exportar PDF
+            </a>
+            <a class="botao botao-contorno" th:href="@{/vendas/resumo/exportar/excel}">
+                Exportar Excel
+            </a>
+        </div>
+    </header>
+
+    <section class="metricas">
+        <article class="card">
+            <h2>Total de pedidos</h2>
+            <p class="metrica"><span class="numero" th:text="${resumo.totalPedidos()}">0</span><span class="unidade">Hoje</span></p>
+        </article>
+        <article class="card">
+            <h2>Itens vendidos</h2>
+            <p class="metrica"><span class="numero" th:text="${resumo.itensVendidos()}">0</span><span class="unidade">Unidades</span></p>
+        </article>
+        <article class="card">
+            <h2>Faturamento</h2>
+            <p class="metrica"><span class="numero" th:text="|R$ ${#numbers.formatDecimal(resumo.faturamento(), 1, 'POINT', 2, 'COMMA')}|">R$ 0,00</span></p>
+        </article>
+    </section>
+
+    <section class="secao">
+        <div class="barra-tabela">
+            <h2 class="titulo-secao">Movimentações do dia</h2>
+        </div>
+
+        <div class="tabela-wrap">
+            <table class="tabela">
+                <thead>
+                <tr>
+                    <th>Horário</th>
+                    <th>Produto</th>
+                    <th class="num">Quantidade</th>
+                    <th class="num">Valor</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="movimentacao : ${resumo.movimentacoes()}">
+                    <td class="suave" th:text="${movimentacao.horario()}">12:00</td>
+                    <td th:text="${movimentacao.produto()}">Produto</td>
+                    <td class="num" th:text="${movimentacao.quantidade()}">1</td>
+                    <td class="num" th:text="|R$ ${#numbers.formatDecimal(movimentacao.valor(), 1, 'POINT', 2, 'COMMA')}|">R$ 0,00</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(resumo.movimentacoes())}">
+                    <td colspan="4" class="vazio">Nenhuma venda registrada hoje. Registre um pedido para vê-lo aqui.</td>
+                </tr>
+                </tbody>
+                <tfoot th:if="${not #lists.isEmpty(resumo.movimentacoes())}">
+                <tr>
+                    <td colspan="2">Total</td>
+                    <td class="num" th:text="${resumo.itensVendidos()}">0</td>
+                    <td class="num" th:text="|R$ ${#numbers.formatDecimal(resumo.faturamento(), 1, 'POINT', 2, 'COMMA')}|">R$ 0,00</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

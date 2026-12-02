@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabecalho('Registro de pedidos')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: menu('pedidos')}"></aside>
+<main class="conteudo">
+    <header class="pagina-cabecalho">
+        <div>
+            <h1>Registro de pedidos</h1>
+            <p>Escolha o produto e a quantidade. O estoque é atualizado automaticamente.</p>
+        </div>
+    </header>
+
+    <div class="mensagem sucesso" role="status" th:if="${sucesso}" th:text="${sucesso}"></div>
+    <div class="mensagem erro" role="alert" th:if="${erro}" th:text="${erro}"></div>
+
+    <form class="formulario" method="post" th:action="@{/pedidos}" th:object="${pedidoForm}">
+        <div class="campo">
+            <label for="produtoId">Produto</label>
+            <select id="produtoId" name="produtoId">
+                <option value="" disabled th:selected="${pedidoForm.produtoId == null}">Selecione um produto</option>
+                <option th:each="produto : ${produtos}"
+                        th:value="${produto.id}"
+                        th:selected="${pedidoForm.produtoId == produto.id}"
+                        th:disabled="${produto.quantidade == 0}"
+                        th:text="|${produto.nome} - R$ ${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')} - estoque: ${produto.quantidade}|">Produto</option>
+            </select>
+            <small class="erro" th:if="${#fields.hasErrors('produtoId')}" th:errors="*{produtoId}"></small>
+        </div>
+
+        <div class="campo">
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" th:value="*{quantidade}">
+            <small class="erro" th:if="${#fields.hasErrors('quantidade')}" th:errors="*{quantidade}"></small>
+        </div>
+
+        <div class="acoes-formulario">
+            <button class="botao" type="submit">Registrar pedido</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
